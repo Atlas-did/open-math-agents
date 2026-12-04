@@ -1,14 +1,10 @@
 import OMAReductions.R_oeis_a087811_R1
--- Step oeis-a087811.R1.H1: hypothesis H1 of reduction oeis-a087811.R1
--- Credit: @muhuuh
 
-/-!
-A finite check (Oppermann up to 200): explicit primes in `(n(n-1), n^2)` and in
-`(n^2, n(n+1))` for each `2 ≤ n ≤ 200` (by `norm_num`).
--/
-
+-- A087811: primes in (n(n-1), n^2) and in (n^2, n(n+1)) for 2 <= n <= 200.
+set_option maxHeartbeats 4000000 in
 theorem OMA.solution : OMA.R_oeis_a087811_R1.H1 := by
-  intro n hn h1
+  unfold OMA.R_oeis_a087811_R1.H1
+  intro n h200 h1
   interval_cases n
   · exact ⟨⟨3, by norm_num, by norm_num, by norm_num⟩, ⟨5, by norm_num, by norm_num, by norm_num⟩⟩
   · exact ⟨⟨7, by norm_num, by norm_num, by norm_num⟩, ⟨11, by norm_num, by norm_num, by norm_num⟩⟩
